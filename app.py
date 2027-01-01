@@ -3,10 +3,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import streamlit as st
 
-# Nama
+# Isi data dirimu di sini
 NAMA = "Salomi Gobay"
 NIM = "24111500005"
 PRODI = "TEKNIK BIOMEDIS"
+
+
+st.set_page_config(page_title="Dashboard Citra X-Ray", page_icon="🩻", layout="wide")
 
 
 def add_noise(img, jenis):
@@ -33,22 +36,28 @@ def compare(original, processed, label):
         plt.close(fig)
 
 
-st.sidebar.title("Navigasi")
-mode = st.sidebar.radio("Pilih mode", ["Perbaikan Kontras", "Reduksi Noise", "About Me"])
-st.title("Pengolahan Citra X-Ray")
+st.sidebar.title("🩻 Citra X-Ray")
+st.sidebar.divider()
+menu = st.sidebar.radio("Menu", ["Dashboard Utama", "About Me"])
 
-if mode == "About Me":
-    st.subheader("About Me")
+if menu == "About Me":
+    st.title("About Me")
     st.write(f"**Nama:** {NAMA}")
     st.write(f"**NIM:** {NIM}")
     st.write(f"**Program Studi:** {PRODI}")
     st.write("Proyek UAS Citra Medis: perbaikan kontras dan reduksi noise pada citra X-Ray.")
     st.stop()
 
-file = st.file_uploader("Upload gambar", type=["jpg", "jpeg", "png"])
+file = st.sidebar.file_uploader("Pilih file gambar (JPG/PNG/JPEG)", type=["jpg", "jpeg", "png"])
+
+st.title("🏥 Dashboard Pengolahan Citra X-Ray")
+st.write("Unggah citra X-Ray, lalu atur parameter di sidebar untuk melihat hasilnya.")
+
 if file is None:
-    st.info("Upload gambar untuk memulai.")
+    st.info("Silakan unggah gambar X-Ray pada sidebar untuk memulai.")
     st.stop()
+
+mode = st.sidebar.radio("Mode pemrosesan", ["Perbaikan Kontras", "Reduksi Noise"])
 
 img = cv2.imdecode(np.frombuffer(file.getvalue(), np.uint8), cv2.IMREAD_GRAYSCALE)
 if img is None:
